@@ -1,4 +1,43 @@
-const CACHE='sunlight-languages-global-v1';const ROOT=new URL('./',self.location.href).href;const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./languages.js','./game.js'].map(x=>new URL(x,ROOT).href);
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('sunlight-languages-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!ASSETS.includes(e.request.url))return;e.respondWith((async()=>{try{const response=await fetch(e.request);if(response.ok){const cache=await caches.open(CACHE);await cache.put(e.request,response.clone())}return response}catch{return (await caches.match(e.request))||Response.error()}})())});
+const CACHE = 'sunlight-languages-global-v2';
+const ROOT = new URL('./', self.location.href).href;
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './languages.js', './game.js'].map(path => new URL(path, ROOT).href);
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll(ASSETS.map(url => new Request(url, { cache: 'reload' })));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key.startsWith('sunlight-languages-') && key !== CACHE).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  const canonical = url.origin + url.pathname;
+  if (!ASSETS.includes(canonical)) return;
+  const key = request.mode === 'navigate' ? ROOT : canonical;
+  event.respondWith((async () => {
+    try {
+      const response = await fetch(request, { cache: 'no-store' });
+      if (response.ok) {
+        try {
+          const cache = await caches.open(CACHE);
+          await cache.put(key, response.clone());
+        } catch (error) { console.warn('Sunlight cache write:', error); }
+      }
+      return response;
+    } catch (error) {
+      const cache = await caches.open(CACHE);
+      return (await cache.match(key)) || Response.error();
+    }
+  })());
+});
