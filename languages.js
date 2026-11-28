@@ -43,7 +43,19 @@ const LANGUAGES = {
    "Yes",
    "No",
    "Where is the hotel?",
-   "How much does it cost?"
+   "How much does it cost?",
+   "one",
+   "two",
+   "three",
+   "four",
+   "five",
+   "six",
+   "red",
+   "blue",
+   "green",
+   "yellow",
+   "black",
+   "white"
   ]
  },
  "uk": {
@@ -90,7 +102,19 @@ const LANGUAGES = {
    "Так",
    "Ні",
    "Де готель?",
-   "Скільки це коштує?"
+   "Скільки це коштує?",
+   "один",
+   "два",
+   "три",
+   "чотири",
+   "п’ять",
+   "шість",
+   "червоний",
+   "синій",
+   "зелений",
+   "жовтий",
+   "чорний",
+   "білий"
   ]
  },
  "pl": {
@@ -137,7 +161,19 @@ const LANGUAGES = {
    "Tak",
    "Nie",
    "Gdzie jest hotel?",
-   "Ile to kosztuje?"
+   "Ile to kosztuje?",
+   "jeden",
+   "dwa",
+   "trzy",
+   "cztery",
+   "pięć",
+   "sześć",
+   "czerwony",
+   "niebieski",
+   "zielony",
+   "żółty",
+   "czarny",
+   "biały"
   ]
  },
  "de": {
@@ -184,7 +220,19 @@ const LANGUAGES = {
    "Ja",
    "Nein",
    "Wo ist das Hotel?",
-   "Wie viel kostet das?"
+   "Wie viel kostet das?",
+   "eins",
+   "zwei",
+   "drei",
+   "vier",
+   "fünf",
+   "sechs",
+   "rot",
+   "blau",
+   "grün",
+   "gelb",
+   "schwarz",
+   "weiß"
   ]
  },
  "ru": {
@@ -231,7 +279,19 @@ const LANGUAGES = {
    "Да",
    "Нет",
    "Где гостиница?",
-   "Сколько это стоит?"
+   "Сколько это стоит?",
+   "один",
+   "два",
+   "три",
+   "четыре",
+   "пять",
+   "шесть",
+   "красный",
+   "синий",
+   "зелёный",
+   "жёлтый",
+   "чёрный",
+   "белый"
   ]
  },
  "ar": {
@@ -278,7 +338,19 @@ const LANGUAGES = {
    "نعم",
    "لا",
    "أين الفندق؟",
-   "كم سعر هذا؟"
+   "كم سعر هذا؟",
+   "واحد",
+   "اثنان",
+   "ثلاثة",
+   "أربعة",
+   "خمسة",
+   "ستة",
+   "أحمر",
+   "أزرق",
+   "أخضر",
+   "أصفر",
+   "أسود",
+   "أبيض"
   ]
  },
  "fr": {
@@ -325,7 +397,19 @@ const LANGUAGES = {
    "Oui",
    "Non",
    "Où est l’hôtel ?",
-   "Combien ça coûte ?"
+   "Combien ça coûte ?",
+   "un",
+   "deux",
+   "trois",
+   "quatre",
+   "cinq",
+   "six",
+   "rouge",
+   "bleu",
+   "vert",
+   "jaune",
+   "noir",
+   "blanc"
   ]
  },
  "es": {
@@ -372,7 +456,19 @@ const LANGUAGES = {
    "Sí",
    "No",
    "¿Dónde está el hotel?",
-   "¿Cuánto cuesta?"
+   "¿Cuánto cuesta?",
+   "uno",
+   "dos",
+   "tres",
+   "cuatro",
+   "cinco",
+   "seis",
+   "rojo",
+   "azul",
+   "verde",
+   "amarillo",
+   "negro",
+   "blanco"
   ]
  },
  "it": {
@@ -419,7 +515,19 @@ const LANGUAGES = {
    "Sì",
    "No",
    "Dov’è l’albergo?",
-   "Quanto costa?"
+   "Quanto costa?",
+   "uno",
+   "due",
+   "tre",
+   "quattro",
+   "cinque",
+   "sei",
+   "rosso",
+   "blu",
+   "verde",
+   "giallo",
+   "nero",
+   "bianco"
   ]
  },
  "pt": {
@@ -466,7 +574,19 @@ const LANGUAGES = {
    "Sim",
    "Não",
    "Onde fica o hotel?",
-   "Quanto custa?"
+   "Quanto custa?",
+   "um",
+   "dois",
+   "três",
+   "quatro",
+   "cinco",
+   "seis",
+   "vermelho",
+   "azul",
+   "verde",
+   "amarelo",
+   "preto",
+   "branco"
   ]
  },
  "ro": {
@@ -513,7 +633,19 @@ const LANGUAGES = {
    "Da",
    "Nu",
    "Unde este hotelul?",
-   "Cât costă?"
+   "Cât costă?",
+   "unu",
+   "doi",
+   "trei",
+   "patru",
+   "cinci",
+   "șase",
+   "roșu",
+   "albastru",
+   "verde",
+   "galben",
+   "negru",
+   "alb"
   ]
  },
  "hy": {
@@ -560,7 +692,19 @@ const LANGUAGES = {
    "Այո",
    "Ոչ",
    "Որտե՞ղ է հյուրանոցը։",
-   "Որքա՞ն արժե։"
+   "Որքա՞ն արժե։",
+   "մեկ",
+   "երկու",
+   "երեք",
+   "չորս",
+   "հինգ",
+   "վեց",
+   "կարմիր",
+   "կապույտ",
+   "կանաչ",
+   "դեղին",
+   "սև",
+   "սպիտակ"
   ]
  },
  "ka": {
@@ -607,7 +751,19 @@ const LANGUAGES = {
    "დიახ",
    "არა",
    "სად არის სასტუმრო?",
-   "რა ღირს?"
+   "რა ღირს?",
+   "ერთი",
+   "ორი",
+   "სამი",
+   "ოთხი",
+   "ხუთი",
+   "ექვსი",
+   "წითელი",
+   "ლურჯი",
+   "მწვანე",
+   "ყვითელი",
+   "შავი",
+   "თეთრი"
   ]
  },
  "tr": {
@@ -654,7 +810,19 @@ const LANGUAGES = {
    "Evet",
    "Hayır",
    "Otel nerede?",
-   "Bu ne kadar?"
+   "Bu ne kadar?",
+   "bir",
+   "iki",
+   "üç",
+   "dört",
+   "beş",
+   "altı",
+   "kırmızı",
+   "mavi",
+   "yeşil",
+   "sarı",
+   "siyah",
+   "beyaz"
   ]
  },
  "el": {
@@ -701,7 +869,19 @@ const LANGUAGES = {
    "Ναι",
    "Όχι",
    "Πού είναι το ξενοδοχείο;",
-   "Πόσο κοστίζει;"
+   "Πόσο κοστίζει;",
+   "ένα",
+   "δύο",
+   "τρία",
+   "τέσσερα",
+   "πέντε",
+   "έξι",
+   "κόκκινο",
+   "μπλε",
+   "πράσινο",
+   "κίτρινο",
+   "μαύρο",
+   "λευκό"
   ]
  },
  "nl": {
@@ -748,7 +928,19 @@ const LANGUAGES = {
    "Ja",
    "Nee",
    "Waar is het hotel?",
-   "Hoeveel kost het?"
+   "Hoeveel kost het?",
+   "een",
+   "twee",
+   "drie",
+   "vier",
+   "vijf",
+   "zes",
+   "rood",
+   "blauw",
+   "groen",
+   "geel",
+   "zwart",
+   "wit"
   ]
  },
  "cs": {
@@ -795,7 +987,19 @@ const LANGUAGES = {
    "Ano",
    "Ne",
    "Kde je hotel?",
-   "Kolik to stojí?"
+   "Kolik to stojí?",
+   "jedna",
+   "dva",
+   "tři",
+   "čtyři",
+   "pět",
+   "šest",
+   "červený",
+   "modrý",
+   "zelený",
+   "žlutý",
+   "černý",
+   "bílý"
   ]
  },
  "sk": {
@@ -842,7 +1046,19 @@ const LANGUAGES = {
    "Áno",
    "Nie",
    "Kde je hotel?",
-   "Koľko to stojí?"
+   "Koľko to stojí?",
+   "jeden",
+   "dva",
+   "tri",
+   "štyri",
+   "päť",
+   "šesť",
+   "červený",
+   "modrý",
+   "zelený",
+   "žltý",
+   "čierny",
+   "biely"
   ]
  },
  "hu": {
@@ -889,7 +1105,19 @@ const LANGUAGES = {
    "Igen",
    "Nem",
    "Hol van a szálloda?",
-   "Mennyibe kerül?"
+   "Mennyibe kerül?",
+   "egy",
+   "kettő",
+   "három",
+   "négy",
+   "öt",
+   "hat",
+   "piros",
+   "kék",
+   "zöld",
+   "sárga",
+   "fekete",
+   "fehér"
   ]
  },
  "sv": {
@@ -936,7 +1164,19 @@ const LANGUAGES = {
    "Ja",
    "Nej",
    "Var ligger hotellet?",
-   "Hur mycket kostar det?"
+   "Hur mycket kostar det?",
+   "ett",
+   "två",
+   "tre",
+   "fyra",
+   "fem",
+   "sex",
+   "röd",
+   "blå",
+   "grön",
+   "gul",
+   "svart",
+   "vit"
   ]
  },
  "bg": {
@@ -983,7 +1223,19 @@ const LANGUAGES = {
    "Да",
    "Не",
    "Къде е хотелът?",
-   "Колко струва?"
+   "Колко струва?",
+   "едно",
+   "две",
+   "три",
+   "четири",
+   "пет",
+   "шест",
+   "червен",
+   "син",
+   "зелен",
+   "жълт",
+   "черен",
+   "бял"
   ]
  },
  "az": {
@@ -1030,7 +1282,19 @@ const LANGUAGES = {
    "Bəli",
    "Xeyr",
    "Otel haradadır?",
-   "Bu neçəyədir?"
+   "Bu neçəyədir?",
+   "bir",
+   "iki",
+   "üç",
+   "dörd",
+   "beş",
+   "altı",
+   "qırmızı",
+   "mavi",
+   "yaşıl",
+   "sarı",
+   "qara",
+   "ağ"
   ]
  },
  "zh-Hans": {
@@ -1077,7 +1341,19 @@ const LANGUAGES = {
    "是",
    "不是",
    "酒店在哪里？",
-   "这个多少钱？"
+   "这个多少钱？",
+   "一",
+   "二",
+   "三",
+   "四",
+   "五",
+   "六",
+   "红色",
+   "蓝色",
+   "绿色",
+   "黄色",
+   "黑色",
+   "白色"
   ]
  },
  "ja": {
@@ -1124,7 +1400,19 @@ const LANGUAGES = {
    "はい",
    "いいえ",
    "ホテルはどこですか？",
-   "いくらですか？"
+   "いくらですか？",
+   "一",
+   "二",
+   "三",
+   "四",
+   "五",
+   "六",
+   "赤",
+   "青",
+   "緑",
+   "黄色",
+   "黒",
+   "白"
   ]
  },
  "ko": {
@@ -1171,7 +1459,19 @@ const LANGUAGES = {
    "네",
    "아니요",
    "호텔은 어디에 있나요?",
-   "얼마예요?"
+   "얼마예요?",
+   "하나",
+   "둘",
+   "셋",
+   "넷",
+   "다섯",
+   "여섯",
+   "빨간색",
+   "파란색",
+   "초록색",
+   "노란색",
+   "검은색",
+   "흰색"
   ]
  },
  "he": {
@@ -1218,7 +1518,19 @@ const LANGUAGES = {
    "כן",
    "לא",
    "איפה המלון?",
-   "כמה זה עולה?"
+   "כמה זה עולה?",
+   "אחד",
+   "שניים",
+   "שלושה",
+   "ארבעה",
+   "חמישה",
+   "שישה",
+   "אדום",
+   "כחול",
+   "ירוק",
+   "צהוב",
+   "שחור",
+   "לבן"
   ]
  },
  "hi": {
@@ -1265,7 +1577,19 @@ const LANGUAGES = {
    "हाँ",
    "नहीं",
    "होटल कहाँ है?",
-   "इसकी कीमत कितनी है?"
+   "इसकी कीमत कितनी है?",
+   "एक",
+   "दो",
+   "तीन",
+   "चार",
+   "पाँच",
+   "छह",
+   "लाल",
+   "नीला",
+   "हरा",
+   "पीला",
+   "काला",
+   "सफेद"
   ]
  },
  "id": {
@@ -1312,7 +1636,19 @@ const LANGUAGES = {
    "Ya",
    "Tidak",
    "Di mana hotelnya?",
-   "Berapa harganya?"
+   "Berapa harganya?",
+   "satu",
+   "dua",
+   "tiga",
+   "empat",
+   "lima",
+   "enam",
+   "merah",
+   "biru",
+   "hijau",
+   "kuning",
+   "hitam",
+   "putih"
   ]
  },
  "vi": {
@@ -1359,7 +1695,19 @@ const LANGUAGES = {
    "Vâng",
    "Không",
    "Khách sạn ở đâu?",
-   "Cái này giá bao nhiêu?"
+   "Cái này giá bao nhiêu?",
+   "một",
+   "hai",
+   "ba",
+   "bốn",
+   "năm",
+   "sáu",
+   "đỏ",
+   "xanh dương",
+   "xanh lá",
+   "vàng",
+   "đen",
+   "trắng"
   ]
  },
  "sw": {
@@ -1406,7 +1754,19 @@ const LANGUAGES = {
    "Ndiyo",
    "Hapana",
    "Hoteli iko wapi?",
-   "Hii ni bei gani?"
+   "Hii ni bei gani?",
+   "moja",
+   "mbili",
+   "tatu",
+   "nne",
+   "tano",
+   "sita",
+   "nyekundu",
+   "bluu",
+   "kijani",
+   "njano",
+   "nyeusi",
+   "nyeupe"
   ]
  },
  "fa": {
@@ -1453,7 +1813,19 @@ const LANGUAGES = {
    "بله",
    "نه",
    "هتل کجاست؟",
-   "قیمتش چقدر است؟"
+   "قیمتش چقدر است؟",
+   "یک",
+   "دو",
+   "سه",
+   "چهار",
+   "پنج",
+   "شش",
+   "قرمز",
+   "آبی",
+   "سبز",
+   "زرد",
+   "سیاه",
+   "سفید"
   ]
  },
  "ur": {
@@ -1500,7 +1872,19 @@ const LANGUAGES = {
    "ہاں",
    "نہیں",
    "ہوٹل کہاں ہے؟",
-   "اس کی قیمت کتنی ہے؟"
+   "اس کی قیمت کتنی ہے؟",
+   "ایک",
+   "دو",
+   "تین",
+   "چار",
+   "پانچ",
+   "چھ",
+   "سرخ",
+   "نیلا",
+   "سبز",
+   "پیلا",
+   "کالا",
+   "سفید"
   ]
  },
  "bn": {
@@ -1547,7 +1931,19 @@ const LANGUAGES = {
    "হ্যাঁ",
    "না",
    "হোটেল কোথায়?",
-   "এর দাম কত?"
+   "এর দাম কত?",
+   "এক",
+   "দুই",
+   "তিন",
+   "চার",
+   "পাঁচ",
+   "ছয়",
+   "লাল",
+   "নীল",
+   "সবুজ",
+   "হলুদ",
+   "কালো",
+   "সাদা"
   ]
  },
  "th": {
@@ -1594,7 +1990,19 @@ const LANGUAGES = {
    "ใช่",
    "ไม่ใช่",
    "โรงแรมอยู่ที่ไหน",
-   "ราคาเท่าไหร่"
+   "ราคาเท่าไหร่",
+   "หนึ่ง",
+   "สอง",
+   "สาม",
+   "สี่",
+   "ห้า",
+   "หก",
+   "สีแดง",
+   "สีน้ำเงิน",
+   "สีเขียว",
+   "สีเหลือง",
+   "สีดำ",
+   "สีขาว"
   ]
  },
  "ms": {
@@ -1641,7 +2049,19 @@ const LANGUAGES = {
    "Ya",
    "Tidak",
    "Di manakah hotel itu?",
-   "Berapakah harganya?"
+   "Berapakah harganya?",
+   "satu",
+   "dua",
+   "tiga",
+   "empat",
+   "lima",
+   "enam",
+   "merah",
+   "biru",
+   "hijau",
+   "kuning",
+   "hitam",
+   "putih"
   ]
  },
  "fil": {
@@ -1688,7 +2108,19 @@ const LANGUAGES = {
    "Oo",
    "Hindi",
    "Nasaan ang hotel?",
-   "Magkano ito?"
+   "Magkano ito?",
+   "isa",
+   "dalawa",
+   "tatlo",
+   "apat",
+   "lima",
+   "anim",
+   "pula",
+   "asul",
+   "berde",
+   "dilaw",
+   "itim",
+   "puti"
   ]
  },
  "nb": {
@@ -1735,7 +2167,19 @@ const LANGUAGES = {
    "Ja",
    "Nei",
    "Hvor er hotellet?",
-   "Hvor mye koster det?"
+   "Hvor mye koster det?",
+   "én",
+   "to",
+   "tre",
+   "fire",
+   "fem",
+   "seks",
+   "rød",
+   "blå",
+   "grønn",
+   "gul",
+   "svart",
+   "hvit"
   ]
  },
  "da": {
@@ -1782,7 +2226,19 @@ const LANGUAGES = {
    "Ja",
    "Nej",
    "Hvor er hotellet?",
-   "Hvor meget koster det?"
+   "Hvor meget koster det?",
+   "en",
+   "to",
+   "tre",
+   "fire",
+   "fem",
+   "seks",
+   "rød",
+   "blå",
+   "grøn",
+   "gul",
+   "sort",
+   "hvid"
   ]
  },
  "fi": {
@@ -1829,7 +2285,19 @@ const LANGUAGES = {
    "Kyllä",
    "Ei",
    "Missä hotelli on?",
-   "Paljonko tämä maksaa?"
+   "Paljonko tämä maksaa?",
+   "yksi",
+   "kaksi",
+   "kolme",
+   "neljä",
+   "viisi",
+   "kuusi",
+   "punainen",
+   "sininen",
+   "vihreä",
+   "keltainen",
+   "musta",
+   "valkoinen"
   ]
  },
  "sr": {
@@ -1876,7 +2344,19 @@ const LANGUAGES = {
    "Да",
    "Не",
    "Где је хотел?",
-   "Колико кошта?"
+   "Колико кошта?",
+   "један",
+   "два",
+   "три",
+   "четири",
+   "пет",
+   "шест",
+   "црвен",
+   "плав",
+   "зелен",
+   "жут",
+   "црн",
+   "бео"
   ]
  }
 };
