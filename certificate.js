@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-async function download({name,language,date,score,id,format="png"}){
+async function download({name,language,date,score,id,format="png",level="STARTER",items=54,questions=20}){
   const image=new Image();image.src='./certificate-template.jpg?v=15';await image.decode();
   const canvas=document.createElement('canvas');canvas.width=1536;canvas.height=1024;const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0,1536,1024);
   function text(value,x,y,width,size,color='#102b46',family='Georgia, serif',weight='bold'){
@@ -9,12 +9,12 @@ async function download({name,language,date,score,id,format="png"}){
     ctx.fillText(value,x,y,width);ctx.restore();
   }
   text(name,768,470,850,62);text(language,790,594,670,47);
-  ctx.fillStyle='#0a2949';ctx.fillRect(679,645,304,46);text('STARTER',830,668,295,29,'#ffe4a0');
+  ctx.fillStyle='#0a2949';ctx.fillRect(679,645,304,46);text(level,830,668,295,29,'#ffe4a0');
   const d=new Date(date);text(Number.isFinite(d.getTime())?`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`:'—',1222,907,153,24);
   text(id,370,907,170,19);
-  ctx.fillStyle='#fff1d6';ctx.fillRect(403,782,730,37);text(`Introductory course · 54 items · Test ${score}/20 · Not a CEFR qualification`,768,801,715,19,'#102b46','Arial, sans-serif');
+  ctx.fillStyle='#fff1d6';ctx.fillRect(403,782,730,37);text(`${level==='FOUNDATION'?'Vocabulary course':'Introductory course'} · ${items} items · Test ${score}/${questions} · Not a CEFR qualification`,768,801,715,19,'#102b46','Arial, sans-serif');
   const blob=format==='pdf'?await pdf(canvas):await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('PNG export failed')),'image/png'));
-  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Sunlight-Education.'+(format==='pdf'?'pdf':'png');document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(level==='FOUNDATION'?'Sunlight-Education-Foundation.':'Sunlight-Education.')+(format==='pdf'?'pdf':'png');document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
 async function pdf(canvas){
  const jpeg=await new Promise((ok,fail)=>canvas.toBlob(b=>b?ok(b):fail(new Error('PDF export failed')),'image/jpeg',.96));
