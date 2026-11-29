@@ -1,4 +1,4 @@
-const CACHE = 'sunlight-languages-global-v52';
+const CACHE = 'sunlight-languages-global-v53';
 const ROOT = new URL('./', self.location.href).href;
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './languages.js', './game.js', './certificate.js', './certificate-template.jpg'].map(path => new URL(path, ROOT).href);
 
