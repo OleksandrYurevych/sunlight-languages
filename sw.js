@@ -1,4 +1,4 @@
-const CACHE = 'sunlight-languages-global-v90';
+const CACHE = 'sunlight-languages-global-v91';
 const ROOT = new URL('./', self.location.href).href;
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './languages-icon-192-661.png', './languages-icon-512-661.png', './apple-touch-icon-661.png', './languages.js', './game.js', './certificate.js', './certificate-template.jpg', './alpine-landscape.webp'].map(path => new URL(path, ROOT).href);
 
@@ -23,7 +23,8 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   const canonical = url.origin + url.pathname;
-  if (!ASSETS.includes(canonical)) return;
+  const audioPack = canonical.startsWith(new URL('starter-audio/', ROOT).href) && /\.json$/.test(url.pathname);
+  if (!ASSETS.includes(canonical) && !audioPack) return;
   const key = request.mode === 'navigate' ? ROOT : canonical;
   event.respondWith((async () => {
     try {
