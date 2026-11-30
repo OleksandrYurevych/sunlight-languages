@@ -1,6 +1,6 @@
-const CACHE = 'sunlight-languages-global-v66';
+const CACHE = 'sunlight-languages-global-v661';
 const ROOT = new URL('./', self.location.href).href;
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './languages.js', './game.js', './certificate.js', './certificate-template.jpg'].map(path => new URL(path, ROOT).href);
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './languages-icon-192-661.png', './languages-icon-512-661.png', './apple-touch-icon-661.png', './languages.js', './game.js', './certificate.js', './certificate-template.jpg'].map(path => new URL(path, ROOT).href);
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
