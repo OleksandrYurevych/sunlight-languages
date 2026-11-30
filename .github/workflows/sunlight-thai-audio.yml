@@ -1,0 +1,125 @@
+name: Sunlight - Thai STARTER audio
+on:
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: 'Choose Azure (official API, secrets required) or Edge (unofficial, check terms)'
+        required: true
+        default: azure
+        type: choice
+        options:
+          - azure
+          - edge
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Prepare Python and FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          if [ "${{ inputs.provider }}" = edge ]; then
+            python3 -m venv /tmp/sunlight-audio-venv
+            /tmp/sunlight-audio-venv/bin/python -m pip install edge-tts
+          fi
+      - name: Generate language packs
+        env:
+          AUDIO_PROVIDER: ${{ inputs.provider }}
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: |
+          cat > /tmp/sunlight-generate.py <<'PYTHON'
+          import asyncio, base64, json, os, pathlib, re, subprocess, sys, urllib.request, urllib.error
+          from xml.sax.saxutils import escape
+          TEXT = {'th': ['น้ำ', 'ขนมปัง', 'หนังสือ', 'ดวงอาทิตย์', 'นม', 'โรงเรียน', 'บ้าน', 'แมว', 'สุนัข', 'แอปเปิล', 'กาแฟ', 'รถไฟ', 'สวัสดี', 'ขอบคุณ', 'กรุณา', 'ราตรีสวัสดิ์', 'ลาก่อน', 'ไม่เข้าใจ', 'แม่', 'พ่อ', 'พี่สาวหรือน้องสาว', 'พี่ชายหรือน้องชาย', 'เด็ก', 'ครอบครัว', 'ข้าว', 'ชีส', 'ไข่', 'ปลา', 'ชา', 'เกลือ', 'รถเมล์', 'แท็กซี่', 'สนามบิน', 'โรงแรม', 'โรงพยาบาล', 'ร้านขายยา', 'สวัสดีตอนเช้า', 'สวัสดีตอนเย็น', 'ใช่', 'ไม่ใช่', 'โรงแรมอยู่ที่ไหน', 'ราคาเท่าไหร่', 'หนึ่ง', 'สอง', 'สาม', 'สี่', 'ห้า', 'หก', 'สีแดง', 'สีน้ำเงิน', 'สีเขียว', 'สีเหลือง', 'สีดำ', 'สีขาว']}
+          VOICES = {'th': 'th-TH-NiwatNeural'}
+          OUT = pathlib.Path('audio-output')
+          OUT.mkdir(exist_ok=True)
+          PACKS = OUT/'starter-audio'
+          PACKS.mkdir(exist_ok=True)
+          PROVIDER = os.environ.get('AUDIO_PROVIDER','edge')
+          KEY = os.environ.get('AZURE_SPEECH_KEY','')
+          REGION = os.environ.get('AZURE_SPEECH_REGION','')
+
+          def azure(text, voice):
+              locale = '-'.join(voice.split('-')[:2])
+              ssml = f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="{locale}"><voice name="{voice}"><prosody rate="-15%">{escape(text)}</prosody></voice></speak>'
+              req = urllib.request.Request(f'https://{REGION}.tts.speech.microsoft.com/cognitiveservices/v1', data=ssml.encode(), headers={'Ocp-Apim-Subscription-Key':KEY,'Content-Type':'application/ssml+xml','X-Microsoft-OutputFormat':'audio-24khz-48kbitrate-mono-mp3','User-Agent':'SunlightStarterAudio'}, method='POST')
+              with urllib.request.urlopen(req,timeout=45) as res:
+                  return res.read()
+
+          async def main():
+              if PROVIDER == 'azure':
+                  if not KEY or not re.fullmatch(r'[a-z0-9]+', REGION):
+                      raise SystemExit('Azure requires a valid region and key in repository secrets.')
+              elif PROVIDER == 'edge':
+                  import edge_tts
+                  available = await asyncio.wait_for(edge_tts.list_voices(),timeout=60)
+                  catalog = {v['ShortName'] for v in available}
+              else:
+                  raise SystemExit('Unknown provider')
+              semaphore = asyncio.Semaphore(1)
+              async def clip(text, voice):
+                  async with semaphore:
+                      for attempt in range(6):
+                          selected = voice
+                          if PROVIDER == 'edge':
+                              choices = [v for v in (voice, 'th-TH-PremwadeeNeural') if v in catalog]
+                              if not choices: raise RuntimeError('No Thai voice in catalog')
+                              selected = choices[attempt % len(choices)]
+                          try:
+                              if PROVIDER == 'azure':
+                                  raw = await asyncio.to_thread(azure,text,selected)
+                              else:
+                                  async def get():
+                                      chunks=[]
+                                      async for item in edge_tts.Communicate(text,selected,rate='-15%').stream():
+                                          if item['type']=='audio': chunks.append(item['data'])
+                                      return b''.join(chunks)
+                                  raw=await asyncio.wait_for(get(),timeout=60)
+                              if len(raw)<500: raise ValueError('Empty audio')
+                              # Decode and check for non-silent samples.
+                              pcm=subprocess.run(['ffmpeg','-v','error','-i','pipe:0','-f','s16le','-ac','1','-ar','16000','pipe:1'],input=raw,capture_output=True,check=True,timeout=20).stdout
+                              import array
+                              samples=array.array('h'); samples.frombytes(pcm)
+                              if len(samples)<800 or max(map(abs,samples),default=0)<100: raise ValueError('Silent or short clip')
+                              await asyncio.sleep(0.5)
+                              return base64.b64encode(raw).decode('ascii')
+                          except Exception as e:
+                              if attempt==5: raise RuntimeError(type(e).__name__) from None
+                              print(f'Retry {attempt+1}/5: {type(e).__name__}',flush=True)
+                              await asyncio.sleep(min(20,2**(attempt+1)))
+              report={}
+              for code,voice in VOICES.items():
+                  if PROVIDER=='edge' and not any(v in catalog for v in (voice,'th-TH-PremwadeeNeural')):
+                      report[code]='Unavailable voice'; print(code,report[code],flush=True);continue
+                  try:
+                      clips=await asyncio.gather(*(clip(t,voice) for t in TEXT[code]),return_exceptions=True)
+                      failed=[c for c in clips if isinstance(c,BaseException)]
+                      if failed: raise RuntimeError(f'{len(failed)} clips failed: {failed[0]}')
+                      pack={'language':code,'engine':PROVIDER+' (synthetic, pronunciation not reviewed)','voice':(voice+' (Thai alternate voice possible)' if PROVIDER=='edge' else voice),'text':TEXT[code],'mp3':clips}
+                      dest=PACKS/f'{code}.json'; tmp=dest.with_suffix('.tmp')
+                      tmp.write_text(json.dumps(pack,ensure_ascii=False,separators=(',',':')),encoding='utf-8');tmp.replace(dest)
+                      report[code]='OK: 54 MP3 clips'; print(code,report[code],flush=True)
+                  except Exception as e:
+                      report[code]='FAILED: '+str(e);print(code,report[code],flush=True)
+              (OUT/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+              if any(not report.get(c,'').startswith('OK') for c in VOICES): sys.exit(1)
+          if __name__=='__main__': asyncio.run(main())
+          PYTHON
+          if [ "$AUDIO_PROVIDER" = edge ]; then
+            /tmp/sunlight-audio-venv/bin/python /tmp/sunlight-generate.py
+          else
+            python3 /tmp/sunlight-generate.py
+          fi
+      - name: Download generated packs as ZIP
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sunlight-STARTER-Thai-audio
+          path: audio-output/
+          if-no-files-found: warn
+          retention-days: 7
