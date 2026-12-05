@@ -104,7 +104,33 @@ let screen='';new MutationObserver(()=>{const next=app.querySelector('#source')?
   const client = window.supabase.createClient('https://dodueoapkduhgwtuanrq.supabase.co', 'sb_publishable_lzA5o1eHgEETOHnxuTFAsw_zymDAsip', {auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   let session=null;
   const render=(next)=>{session=next;document.documentElement.classList.toggle('lp-signed-in',!!next);button.textContent=session?'Log out':'Log in';button.title=session?(session.user.email||'Signed in'):'Sign in with Google';};
-  client.auth.onAuthStateChange((_event,next)=>render(next));
+  // Play the welcome music only after a fresh successful Google login.
+  const welcomeKey='sunlight.languages.welcome.pending';
+  const welcomePopup=sessionStorage.getItem('lightpoint.oauth.popup')==='1';
+  const welcomeCallback=new URLSearchParams(location.search).has('code');
+  const welcomeAudio=new Audio(new URL('./sunlight-login.mp3',location.href).href);
+  welcomeAudio.preload='auto';
+  let welcomePlaying=false, welcomeWaiting=false, welcomePending=false;
+  try { welcomePending=Date.now()-Number(sessionStorage.getItem(welcomeKey)||0)<600000; } catch (_) {}
+  function clearWelcome(){welcomeWaiting=false;document.removeEventListener('click',retryWelcome,true);document.removeEventListener('keydown',retryWelcome,true);}
+  function retryWelcome(){if(welcomeWaiting&&session)playWelcome();}
+  function playWelcome(){
+    if(welcomePlaying||!session)return;
+    welcomePlaying=true;
+    welcomeAudio.play().then(()=>clearWelcome()).catch(err=>{
+      welcomePlaying=false;
+      if(err.name==='NotAllowedError'){welcomeWaiting=true;document.addEventListener('click',retryWelcome,true);document.addEventListener('keydown',retryWelcome,true);}
+      else clearWelcome();
+    });
+  }
+  client.auth.onAuthStateChange((event,next)=>{
+    render(next);
+    if(event==='SIGNED_OUT'){clearWelcome();welcomeAudio.pause();welcomeAudio.currentTime=0;welcomePlaying=false;welcomePending=false;try{sessionStorage.removeItem(welcomeKey);}catch(_){}return;}
+    if(next&&!welcomePopup&&welcomePending&&(event==='SIGNED_IN'||(event==='INITIAL_SESSION'&&welcomeCallback))){
+      welcomePending=false;try{sessionStorage.removeItem(welcomeKey);}catch(_){}
+      playWelcome();
+    }
+  });
 window.lpCoins?.attach(client);
 const chatEntry=document.createElement('a');chatEntry.id='lp-chat-entry';chatEntry.href='https://oleksandryurevych.github.io/sunlight-points/chat.html?from=sunlight-languages';chatEntry.textContent='💬 Chat';chatEntry.hidden=true;chatEntry.setAttribute('aria-label','Open LightPoint Chat');chatEntry.style.cssText='position:fixed;right:12px;bottom:80px;z-index:1000;padding:8px 13px;border:1px solid #d5ad55;border-radius:999px;background:#18251f;color:#ffdf88;font:700 14px system-ui;text-decoration:none;box-shadow:0 2px 12px #0006';const chatStyle=document.createElement('style');chatStyle.textContent='#lp-chat-entry[hidden]{display:none!important}';document.head.append(chatStyle);document.body.append(chatEntry);client.auth.onAuthStateChange((_event,s)=>{chatEntry.hidden=!s;});
 
@@ -134,7 +160,7 @@ if(popupCallback){client.auth.onAuthStateChange((event,s)=>{if(s&&event==='SIGNE
     button.disabled=true;
     try{
       if(session){if(!confirm('Log out of Light of the Sun?'))return;const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;}
-      else {await loginPopup();}
+      else {welcomePending=true;try{sessionStorage.setItem(welcomeKey,String(Date.now()));}catch(_){}await loginPopup();}
     }catch(error){alert('Authentication: '+(error.message||'Unable to complete sign-in.'));}finally{button.disabled=false;}
   });
 })();
