@@ -110,7 +110,7 @@ let screen='';new MutationObserver(()=>{const next=app.querySelector('#source')?
     button.disabled=true;
     try{
       if(session){if(!confirm('Log out of Light of the Sun?'))return;const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;}
-      else {const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:'https://oleksandryurevych.github.io/sunlight-languages/'}});if(error)throw error;}
+      else {const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:'https://oleksandryurevych.github.io/sunlight-languages/',queryParams:{prompt:'select_account'}}});if(error)throw error;}
     }catch(error){alert('Authentication: '+(error.message||'Unable to complete sign-in.'));}finally{button.disabled=false;}
   });
 })();
