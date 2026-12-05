@@ -108,7 +108,7 @@ let screen='';new MutationObserver(()=>{const next=app.querySelector('#source')?
   const welcomeKey='sunlight.languages.welcome.pending';
   const welcomePopup=sessionStorage.getItem('lightpoint.oauth.popup')==='1';
   const welcomeCallback=new URLSearchParams(location.search).has('code');
-  const welcomeAudio=new Audio(new URL('./sunlight-login.mp3',location.href).href);
+  const welcomeAudio=new Audio(new URL('./sunlight-Education.mp3',location.href).href);
   welcomeAudio.preload='auto';
   let welcomePlaying=false, welcomeWaiting=false, welcomePending=false;
   try { welcomePending=Date.now()-Number(sessionStorage.getItem(welcomeKey)||0)<600000; } catch (_) {}
