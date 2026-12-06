@@ -115,6 +115,7 @@ let screen='';new MutationObserver(()=>{const next=app.querySelector('#source')?
   if (!button) return;
   if (!window.supabase) {button.addEventListener('click',()=>alert('Sign-in service could not load. Check your internet connection.'));return;}
   const client = window.supabase.createClient('https://dodueoapkduhgwtuanrq.supabase.co', 'sb_publishable_lzA5o1eHgEETOHnxuTFAsw_zymDAsip', {auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  window.sunlightSubmitLearningAnswer=async(questionId,answer)=>{const {data:authData,error:authError}=await client.auth.getSession();if(authError)throw authError;if(!authData?.session)return {status:'guest'};const {data,error}=await client.rpc('submit_learning_answer',{p_project_id:'sunlight-languages',p_question_id:questionId,p_answer:String(answer).normalize('NFC').trim().replace(/\s+/g,' ')});if(error)throw error;return data;};
   let session=null;
   const render=(next)=>{session=next;document.documentElement.classList.toggle('lp-signed-in',!!next);button.textContent=session?'Log out':'Log in';button.title=session?(session.user.email||'Signed in'):'Sign in with Google';};
   // Welcome music: fresh local Google login, including desktop popup completion.
