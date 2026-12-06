@@ -1,4 +1,14 @@
-<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#081629"><meta name="apple-mobile-web-app-title" content="Sunlight Languages"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="./languages-icon-192-661.png"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-661.png"><title>Sunlight Languages</title>
+<!doctype html><html lang="uk"><head><meta charset="utf-8">
+<style id="sunlight-local-daylight-style">
+@media screen {
+html::after{content:"";position:fixed;inset:0;background:#000;opacity:var(--sunlight-night-dim,0);pointer-events:none;z-index:2147483647;transition:opacity 3s ease}
+dialog:modal::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--sunlight-night-dim,0);pointer-events:none;border-radius:inherit;transition:opacity 3s ease}
+@media(prefers-reduced-motion:reduce){html::after,dialog:modal::after{transition:none}}
+}
+</style><script id="sunlight-local-daylight">
+(()=>{const root=document.documentElement;function sync(){const d=new Date(),h=d.getHours()+d.getMinutes()/60;const dim=h<5||h>=22?.12:h<7?.12*(7-h)/2:h<20?0:.12*(h-20)/2;root.style.setProperty('--sunlight-night-dim',dim.toFixed(4));root.dataset.sunlightMode=dim>0?'night':'day';}sync();setInterval(sync,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});window.addEventListener('pageshow',sync);})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#081629"><meta name="apple-mobile-web-app-title" content="Sunlight Languages"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="./languages-icon-192-661.png"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-661.png"><title>Sunlight Languages</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sunlight Education">
 <meta property="og:title" content="Sunlight Education | Sunlight Languages">
