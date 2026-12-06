@@ -341,8 +341,6 @@ const REWARD_UI={
  ar:['أدلة القواعد','افتح دليل لغة واحدة في كل مرة باستخدام SunPoints.','الرصيد المتاح','مكتبتي','اختر لغة','بناء الجمل','فتح الدليل','النقاط غير كافية. واصل التعلم!','تم الفتح','تنزيل PDF','صورة','إنفاق','لفتح هذا الدليل؟','الملفات غير متاحة. تحقق من الاتصال وحاول مجدداً. لم تخصم نقاط.','التخزين غير متاح. لم تخصم نقاط.','تحفظ النقاط والمكافآت على هذا الجهاز. يؤدي حذف بيانات الموقع إلى فقدانها.','جارٍ التحقق من الملفات…','المكتسبة','المنفقة','واصل التعلم']};
 const rui=i=>(REWARD_UI[interfaceLanguage()]||REWARD_UI.en)[i];
 function readRewards(){try{const raw=localStorage.getItem(REWARD_KEY);if(raw===null)return {};const val=JSON.parse(raw);if(!val||typeof val!=='object'||Array.isArray(val))return null;return Object.fromEntries(Object.entries(val).filter(([k,v])=>codes.includes(k)&&Number.isSafeInteger(v)&&v>0));}catch{return null;}}
-function earnedPoints(data=db){return Object.values(data.routes||{}).reduce((s,r)=>s+new Set(Array.isArray(r?.done)?r.done:[]).size*10,0)+starterBonusLanguages(data).size*STARTER_EXAM_BONUS;}
-function spentPoints(ledger=readRewards()){return Object.values(ledger||{}).reduce((a,b)=>a+b,0)+(readDiscounts()||[]).reduce((a,r)=>a+r.cost,0)+(readTutors()||[]).reduce((a,r)=>a+r.cost,0)+(readGrand()||[]).reduce((a,r)=>a+r.cost,0);}
 function availablePoints(){return serverGuideState.status==='ok'?serverGuideState.balance??0:0;}
 function serverBalanceLabel(){return serverGuideState.status==='ok'?String(availablePoints()):'—';}
 function updateBalance(){const el=document.getElementById('balance');if(el)el.textContent='☀ '+serverBalanceLabel()+' SP';}
