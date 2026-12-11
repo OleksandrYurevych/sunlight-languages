@@ -101,7 +101,7 @@ header .header-actions .balance,header .header-actions .header-login{margin:0;di
 @media(max-width:340px){header{flex-wrap:wrap}header .header-actions{margin-left:auto}}
 #lp-coin-sound-toggle{display:none!important;visibility:hidden!important}
 </style><script defer src="https://oleksandryurevych.github.io/sunlight-points/hourly-chime.js?v=calendar4"></script>
-<script defer src="https://oleksandryurevych.github.io/sunlight-points/panel-glow.js?v=1" data-panels="header"></script><style id="sl-mobile-header-fit">
+<script defer src="https://oleksandryurevych.github.io/sunlight-points/panel-glow.js?v=20261212-titanium2" data-panels="header"></script><style id="sl-mobile-header-fit">
 /* Account controls are dynamic; reserve a separate full-width wrapping row on small screens. */
 @media screen and (max-width:820px){
 main>header{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:8px 6px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding-bottom:12px}
@@ -245,4 +245,28 @@ if(popupCallback){client.auth.onAuthStateChange((event,s)=>{if(s&&event==='SIGNE
   });
 })();
 </script>
-</body><script defer src="https://oleksandryurevych.github.io/sunlight-points/menu-sound.js?v=1"></script></html>
+</body><script defer src="https://oleksandryurevych.github.io/sunlight-points/menu-sound.js?v=1"></script><style id="sl-languages-compact-header-v1">
+/* Match the width of the course content, not the viewport; retain all live controls. */
+html body main>header{box-sizing:border-box;display:grid!important;grid-template-columns:46px minmax(105px,auto) minmax(0,1fr) 34px;align-items:center;gap:6px!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0 0 16px!important;padding:0 0 10px!important}
+html body main>header>img{grid-column:1;grid-row:1;width:46px!important;height:46px!important;max-width:100%;object-fit:contain;flex:none;margin:0!important;border-radius:10px}
+html body main>header>div:not(.header-actions){grid-column:2;grid-row:1;min-width:0!important;max-width:100%}
+html body main>header h1{font-size:clamp(13px,2vw,19px)!important;line-height:1.15;letter-spacing:.06em;margin:0 0 2px!important}
+html body main>header small{font-size:9px;letter-spacing:.14em}
+html body main>header [data-sl-weather-title]{display:flex;flex-wrap:wrap!important;align-items:center;justify-content:flex-start!important;gap:4px!important}
+html body main>header [data-sl-weather-title]>span:first-child{white-space:normal;overflow-wrap:normal}
+html body main>header .sl-weather-btn{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;padding:2px!important;font-size:15px!important}
+html body main>header>.header-actions{grid-column:3;grid-row:1;box-sizing:border-box;display:flex!important;flex-flow:row wrap!important;justify-content:flex-end!important;align-items:center!important;gap:4px!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:5px 6px!important;border-radius:12px!important}
+html body main>header>.header-actions>:not([hidden]):not(.sl-titanium-ecg){box-sizing:border-box;max-width:100%!important;min-width:0!important;margin:0!important;flex-shrink:1}
+html body main>header>.header-actions [hidden]{display:none!important}
+html body main>header>.header-actions #lp-shared-notice{display:inline-flex;flex-wrap:wrap!important;justify-content:center;align-items:center;gap:4px!important;max-width:100%;min-width:0;margin:0!important}
+html body main>header>.header-actions #lp-shared-notice[hidden]{display:none!important}
+html body main>header>.header-actions>span:not([hidden]),html body main>header>.header-actions .portal-roles{display:inline-flex!important;flex-flow:row wrap!important;justify-content:center!important;align-items:center!important;gap:4px!important;max-width:100%!important;min-width:0!important;margin:0!important}
+html body main>header>.header-actions button:not([hidden]),html body main>header>.header-actions .header-login:not([hidden]){box-sizing:border-box;min-height:30px!important;height:auto!important;min-width:0!important;max-width:100%!important;padding:4px 7px!important;margin:0!important;font:700 10px/1.25 system-ui,sans-serif!important;white-space:normal!important;overflow-wrap:anywhere!important;border-radius:9px!important}
+html body main>header>.header-actions #lp-shared-notice>button:not([hidden]),html body main>header>.header-actions #sl-radio-send-button:not([hidden]){min-width:30px!important;font-size:14px!important;padding:3px 5px!important}
+html body main>header>.header-actions #lp-shared-notice .lp-server-points.sl-titanium-points[data-sl-sp-display]{font-size:0!important;line-height:1!important;min-height:32px!important;padding:3px 6px!important;gap:5px!important;white-space:nowrap!important;text-shadow:none!important}
+html body main>header>.header-actions #lp-shared-notice .lp-server-points.sl-titanium-points[data-sl-sp-display]::before{width:24px;height:24px;flex-basis:24px;font-size:19px}
+html body main>header>.header-actions #lp-shared-notice .lp-server-points.sl-titanium-points[data-sl-sp-display]::after{font-size:12px!important;min-width:64px;padding-top:11px;background-size:64px 11px}
+html body main>header>#sl-official-telegram{grid-column:4;grid-row:1;width:34px!important;height:34px!important;min-width:0!important;max-width:100%;margin:0!important;padding:5px!important;justify-self:end}
+html body main>header>#sl-official-telegram span{display:none!important}
+@media(max-width:720px){html body main>header{grid-template-columns:40px minmax(0,1fr) 34px;gap:6px!important}html body main>header>img{width:40px!important;height:40px!important}html body main>header>div:not(.header-actions){grid-column:2;grid-row:1}html body main>header>.header-actions{grid-column:1/-1;grid-row:2;justify-content:center!important}html body main>header>#sl-official-telegram{grid-column:3;grid-row:1}}
+</style></html>
