@@ -49,7 +49,7 @@ input{width:100%;padding:15px;background:#10263b;border:1px solid #806b43;border
 .painted-effects{overflow:hidden}.painted-effects *{pointer-events:none}
 body:before{background:linear-gradient(180deg,#061b2b24,transparent 35%,#07192b12 75%,#05122536)}
 main{position:relative} header{filter:drop-shadow(0 2px 5px #082038c0)}
-.panel{background:linear-gradient(145deg,#18354cf2,#0a1a2ff7);backdrop-filter:none}
+.panel{background:linear-gradient(145deg,#18354cf2,#0a1a2ff7);backdrop-filter:none}html body main>header>.header-actions{background:linear-gradient(145deg,#18354cf2,#0a1a2ff7)!important;backdrop-filter:none}
 .painted-sun{animation:painted-sun 8s ease-in-out infinite alternate;mix-blend-mode:screen}
 .painted-ray{transform-origin:310px 140px;animation:painted-rays 16s ease-in-out infinite alternate;mix-blend-mode:screen}
 .painted-mist{animation:painted-cloud 34s ease-in-out infinite alternate;animation-delay:var(--delay);opacity:.46}
@@ -255,7 +255,7 @@ html body main>header small{font-size:9px;letter-spacing:.14em}
 html body main>header [data-sl-weather-title]{display:flex;flex-wrap:wrap!important;align-items:center;justify-content:flex-start!important;gap:4px!important}
 html body main>header [data-sl-weather-title]>span:first-child{white-space:normal;overflow-wrap:normal}
 html body main>header .sl-weather-btn{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;padding:2px!important;font-size:15px!important}
-html body main>header>.header-actions{grid-column:3;grid-row:1;box-sizing:border-box;display:flex!important;flex-flow:row wrap!important;justify-content:flex-end!important;align-items:center!important;gap:4px!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:5px 6px!important;border-radius:12px!important}
+html body main>header>.header-actions{grid-column:3;grid-row:1;background:linear-gradient(145deg,#18354cf5,#0a1a2ff7)!important;backdrop-filter:blur(12px);box-sizing:border-box;display:flex!important;flex-flow:row wrap!important;justify-content:flex-end!important;align-items:center!important;gap:4px!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:5px 6px!important;border-radius:12px!important}
 html body main>header>.header-actions>:not([hidden]):not(.sl-titanium-ecg){box-sizing:border-box;max-width:100%!important;min-width:0!important;margin:0!important;flex-shrink:1}
 html body main>header>.header-actions [hidden]{display:none!important}
 html body main>header>.header-actions #lp-shared-notice{display:inline-flex;flex-wrap:wrap!important;justify-content:center;align-items:center;gap:4px!important;max-width:100%;min-width:0;margin:0!important}
