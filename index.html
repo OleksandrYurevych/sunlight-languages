@@ -101,7 +101,7 @@ header .header-actions .balance,header .header-actions .header-login{margin:0;di
 @media(max-width:340px){header{flex-wrap:wrap}header .header-actions{margin-left:auto}}
 #lp-coin-sound-toggle{display:none!important;visibility:hidden!important}
 </style><script defer src="https://oleksandryurevych.github.io/sunlight-points/hourly-chime.js?v=calendar4"></script>
-<script defer src="https://oleksandryurevych.github.io/sunlight-points/panel-glow.js?v=20261212-ecg800" data-panels="header"></script><style id="sl-mobile-header-fit">
+<script defer src="https://oleksandryurevych.github.io/sunlight-points/panel-glow.js?v=20261217-sun-coin" data-panels="header"></script><style id="sl-mobile-header-fit">
 /* Account controls are dynamic; reserve a separate full-width wrapping row on small screens. */
 @media screen and (max-width:820px){
 main>header{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:8px 6px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding-bottom:12px}
@@ -201,7 +201,7 @@ let screen='';new MutationObserver(()=>{const next=app.querySelector('#source')?
     if(next&&(event==='SIGNED_IN'||event==='INITIAL_SESSION'))finishWelcome(next);
   });
 window.lpCoins?.attach(client);
-{const badgeClient=client,badgeButtons=[button];const attachBadges=()=>window.lpAccountBadges?.attach(badgeClient,badgeButtons);if(window.lpAccountBadges)attachBadges();else{const script=document.createElement('script');script.src='https://oleksandryurevych.github.io/sunlight-points/account-badges.js?v=compact-vip-20261217';script.onload=attachBadges;document.head.append(script);}}
+{const badgeClient=client,badgeButtons=[button];const attachBadges=()=>window.lpAccountBadges?.attach(badgeClient,badgeButtons);if(window.lpAccountBadges)attachBadges();else{const script=document.createElement('script');script.src='https://oleksandryurevych.github.io/sunlight-points/account-badges.js?v=20261217-sun-coin';script.onload=attachBadges;document.head.append(script);}}
 
 const chatEntry=document.createElement('a');chatEntry.id='lp-chat-entry';chatEntry.href='https://oleksandryurevych.github.io/sunlight-points/chat.html?from=sunlight-languages';chatEntry.textContent='💬 Chat';chatEntry.hidden=true;chatEntry.setAttribute('aria-label','Open LightPoint Chat');chatEntry.style.cssText='position:fixed;right:12px;bottom:80px;z-index:1000;padding:8px 13px;border:1px solid #d5ad55;border-radius:999px;background:#18251f;color:#ffdf88;font:700 14px system-ui;text-decoration:none;box-shadow:0 2px 12px #0006';const chatStyle=document.createElement('style');chatStyle.textContent='#lp-chat-entry[hidden]{display:none!important}';document.head.append(chatStyle);document.body.append(chatEntry);client.auth.onAuthStateChange((_event,s)=>{chatEntry.hidden=!s;});
 
