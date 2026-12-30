@@ -333,4 +333,25 @@ function mount(){frame=0;
 function schedule(){if(!frame)frame=requestAnimationFrame(mount)}
 new MutationObserver(records=>{if(records.some(r=>bar.contains(r.target)||header.contains(r.target)||[...r.addedNodes].some(n=>n.nodeType===1&&(n.id==='sl-project-refresh-button'||n.querySelector?.('#sl-project-refresh-button')))))schedule()}).observe(document.body,{childList:true,subtree:true,characterData:true});document.addEventListener('DOMContentLoaded',schedule,{once:true});schedule();
 })();
-</script></html>
+</script><style id="sl-responsive-audit-20261230">
+/* Audited responsive refinements, preserving all lesson and account behavior. */
+main{min-inline-size:0;padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))}
+.wordrow,.wordrow .word-text,.lesson,.lesson>*,.reward-images>*{min-inline-size:0}
+.wordrow .word-text,.wordrow .word-text b,.wordrow .word-text small,.lesson,.reward-download,.reward-item{overflow-wrap:anywhere}
+.wordrow .starter-listen,.wordrow>button,.lesson .num,.lesson .end{flex-shrink:0}
+.reward-images{grid-template-columns:repeat(2,minmax(0,1fr))}
+.reward-images img{max-width:100%;height:auto}
+.controls{flex-wrap:wrap}
+.controls>*{min-inline-size:0;max-inline-size:100%}
+.tiles button{max-inline-size:100%;white-space:normal;overflow-wrap:anywhere}
+.sl-flag-list{max-height:min(48vh,360px);max-height:min(48dvh,360px);overflow-y:auto;overscroll-behavior:contain}
+.sl-flag-list button{min-block-size:44px;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:1024px){
+html body main>header#sl-lang-header .header-actions :is(button,a):not([hidden]){min-height:44px!important;max-height:none!important;aspect-ratio:auto!important}
+html body main>header#sl-lang-header .sl-weather-btn{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important}
+html body main>header#sl-lang-header [data-sl-weather-title]>span:first-child{overflow-wrap:anywhere;min-inline-size:0}
+}
+@media(max-width:390px){.reward-images{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:500px) and (orientation:landscape){.sl-flag-list{max-height:50dvh}}
+</style>
+</html>
