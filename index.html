@@ -354,4 +354,44 @@ html body main>header#sl-lang-header [data-sl-weather-title]>span:first-child{ov
 @media(max-width:390px){.reward-images{grid-template-columns:minmax(0,1fr)}}
 @media(max-height:500px) and (orientation:landscape){.sl-flag-list{max-height:50dvh}}
 </style>
+<style id="sl-lang-compact-mobile-actions-v1">
+#sl-lang-more[hidden]{display:none!important}
+@media(max-width:480px){html:not(.lp-signed-in) body main>header#sl-lang-header #header-login:not([hidden]){min-height:44px!important}}
+@media(max-width:400px){
+html.lp-signed-in body main>header#sl-lang-header{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px 4px!important;padding:8px 6px!important}
+html.lp-signed-in body main>header#sl-lang-header>#sl-lang-brand-title{grid-column:2/4!important}
+html.lp-signed-in body main>header#sl-lang-header [data-sl-weather-title]{flex-wrap:wrap!important;gap:2px!important}
+html.lp-signed-in body main>header#sl-lang-header .header-actions :is(button,a):not([hidden]){min-width:44px!important;min-height:44px!important;max-width:44px!important;max-height:44px!important;border-radius:12px!important}
+html.lp-signed-in body main>header#sl-lang-header .header-actions button[data-lp-status]{grid-column:1!important}
+html.lp-signed-in body main>header#sl-lang-header .header-actions button[data-lp-vip-wallet]{grid-column:2!important}
+html.lp-signed-in body main>header#sl-lang-header #sl-project-refresh-button{grid-column:3!important}
+html.lp-signed-in body main>header#sl-lang-header #lp-shared-notice>button:not([hidden]){grid-column:4!important}
+html.lp-signed-in body main>header#sl-lang-header #lp-shared-notice .lp-server-points:not([hidden]){grid-column:4/-1!important;justify-self:stretch;min-height:36px!important}
+html body main>header#sl-lang-header #sl-lang-more:not([hidden]){display:block!important;grid-column:5!important;grid-row:1!important;justify-self:center;align-self:center;position:static;width:44px;min-width:44px;margin:0}
+html body main>header#sl-lang-header #sl-lang-more>summary{box-sizing:border-box;display:grid;place-items:center;color:#ffe3a0;background:radial-gradient(ellipse at 35% 15%,#2d4153,#0c1b2b 72%);border:1px solid #dfba67;border-radius:12px;width:44px;height:44px;margin:0;list-style:none;cursor:pointer;font:800 24px/1 system-ui;touch-action:manipulation}
+html body main>header#sl-lang-header #sl-lang-more>summary::-webkit-details-marker{display:none}
+html body main>header#sl-lang-header #sl-lang-more>summary:focus-visible{outline:2px solid #fff0c6;outline-offset:2px}
+html body main>header#sl-lang-header.sl-lang-menu-open{z-index:30!important}
+html body main>header#sl-lang-header #sl-lang-more-items{position:absolute;z-index:31;top:54px;inset-inline-end:6px;width:min(215px,calc(100% - 12px));box-sizing:border-box;padding:7px;display:grid;grid-template-columns:minmax(0,1fr);gap:5px;background:#112437;border:1px solid #e7bd6d;border-radius:12px;box-shadow:0 12px 25px #0009}
+html body main>header#sl-lang-header #sl-lang-more:not([open]) #sl-lang-more-items{display:none!important}
+html.lp-signed-in body main>header#sl-lang-header #sl-lang-more-items :is(#lp-chat-entry,#sl-official-telegram,#header-login):not([hidden]){grid-column:1!important;grid-row:auto!important;justify-self:stretch!important;align-self:stretch!important;position:static!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:44px!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;padding:7px 9px!important;border-radius:8px!important;overflow-wrap:anywhere!important;white-space:normal!important;font:650 14px/1.3 system-ui,sans-serif!important;text-align:start!important}
+html body main>header#sl-lang-header #sl-lang-more-items #sl-official-telegram span,html.lp-signed-in body main>header#sl-lang-header #sl-lang-more-items #header-login>*{display:inline!important}
+html body main>header#sl-lang-header #sl-lang-more-items #lp-chat-entry::after{content:attr(title);font:650 14px/1.3 system-ui}
+html body main>header#sl-lang-header #sl-lang-more-items #header-login::before{flex:none}
+}
+</style>
+<script id="sl-lang-compact-mobile-mount-v1">
+(()=>{'use strict';
+const header=document.getElementById('sl-lang-header'),bar=header?.querySelector('.header-actions');if(!bar)return;
+const more=document.createElement('details'),summary=document.createElement('summary'),items=document.createElement('div');more.id='sl-lang-more';more.hidden=true;summary.textContent='⋯';items.id='sl-lang-more-items';more.append(summary,items);bar.append(more);
+const labels={en:'More actions',uk:'Інші дії',ru:'Другие действия',ka:'სხვა მოქმედებები',ar:'إجراءات أخرى',hy:'Այլ գործողություններ',pl:'Więcej działań',ro:'Mai multe acțiuni',de:'Weitere Aktionen',fr:'Autres actions',es:'Más acciones',it:'Altre azioni',pt:'Mais ações',nl:'Meer acties',sv:'Fler åtgärder',no:'Flere handlinger',nb:'Flere handlinger',da:'Flere handlinger',fi:'Lisää toimintoja',cs:'Další akce',sk:'Ďalšie akcie',hu:'További műveletek',bg:'Още действия',el:'Περισσότερες ενέργειες',tr:'Diğer işlemler',he:'פעולות נוספות',fa:'اقدام‌های بیشتر',az:'Digər əməliyyatlar',kk:'Басқа әрекеттер',zh:'更多操作','zh-Hans':'更多操作',ja:'その他の操作',ko:'추가 작업',hi:'और कार्रवाइयाँ',bn:'আরও কার্যক্রম',ur:'مزید کارروائیاں',id:'Tindakan lain',vi:'Thao tác khác',th:'การดำเนินการเพิ่มเติม',fil:'Higit pang aksyon',sw:'Vitendo zaidi',sr:'Још радњи',hr:'Više radnji',lt:'Daugiau veiksmų',lv:'Citas darbības',et:'Rohkem toiminguid'};
+const mq=matchMedia('(max-width:400px)'),ids=['lp-chat-entry','sl-official-telegram','header-login'];let frame=0;
+function label(){const l=window.SLGlobalLanguage?.get?.()||document.documentElement.lang||navigator.language||'en',name=labels[l]||labels[l.split('-')[0]]||labels.en;if(summary.getAttribute('aria-label')!==name){summary.setAttribute('aria-label',name);summary.title=name}}
+function close(){if(more.open)more.open=false;header.classList.remove('sl-lang-menu-open')}
+function sync(){frame=0;const active=mq.matches&&document.documentElement.classList.contains('lp-signed-in');label();for(const id of ids){const node=document.getElementById(id);if(!node)continue;const target=active?items:bar;if(node.parentElement!==target&&bar.contains(node))target.append(node)}if(more.hidden===active)more.hidden=!active;if(!active)close()}
+function schedule(){if(!frame)frame=requestAnimationFrame(sync)}
+more.addEventListener('toggle',()=>header.classList.toggle('sl-lang-menu-open',more.open&&!more.hidden));document.addEventListener('pointerdown',e=>{if(more.open&&!more.contains(e.target))close()},true);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&more.open){close();summary.focus()}});items.addEventListener('click',e=>{if(e.target.closest('a,button'))close()});
+if(mq.addEventListener)mq.addEventListener('change',schedule);else mq.addListener(schedule);document.addEventListener('change',schedule);window.addEventListener('storage',schedule);new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['class','lang']});new MutationObserver(schedule).observe(bar,{childList:true,subtree:true});sync();
+})();
+</script>
 </html>
