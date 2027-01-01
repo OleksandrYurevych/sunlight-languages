@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const flags={"en":"gb","uk":"ua","pl":"pl","de":"de","ru":"ru","ar":"sa","fr":"fr","es":"es","it":"it","pt":"pt","ro":"ro","hy":"am","ka":"ge","tr":"tr","el":"gr","nl":"nl","cs":"cz","sk":"sk","hu":"hu","sv":"se","bg":"bg","az":"az","zh-Hans":"cn","ja":"jp","ko":"kr","he":"il","hi":"in","id":"id","vi":"vn","sw":"tz","fa":"ir","ur":"pk","bn":"bd","th":"th","ms":"my","fil":"ph","nb":"no","da":"dk","fi":"fi","sr":"rs"};
-const ids=['source','target','reward-lang','discount-lang','tutor-lang'];
+const ids=['interface-lang','source','target','reward-lang','discount-lang','tutor-lang'];
 const style=document.createElement('style');style.textContent=`
 .sl-flag-native{display:none!important}
 .sl-flag-picker{position:relative;display:block;width:100%;min-width:0;margin:0;direction:inherit;box-sizing:border-box}
