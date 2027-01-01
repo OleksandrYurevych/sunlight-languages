@@ -1,6 +1,6 @@
-const CACHE = 'sunlight-languages-global-v117-bounded-audio';
+const CACHE = 'sunlight-languages-global-v119-interface';
 const ROOT = new URL('./', self.location.href).href;
-const ASSETS = ['./', './index.html', './sunlight-Education.mp3', './manifest.webmanifest', './icon-192.png', './icon-512.png', './languages-icon-192-661.png', './languages-icon-512-661.png', './apple-touch-icon-661.png', './languages.js', './game.js', './certificate.js', './certificate-template.jpg', './alpine-landscape.webp', './discount-certificate-art.jpg', './discount-telegram-qr.png', './grand-certificate-art.jpg'].map(path => new URL(path, ROOT).href);
+const ASSETS = ['./', './index.html', './sunlight-Education.mp3', './manifest.webmanifest', './icon-192.png', './icon-512.png', './languages-icon-192-661.png', './languages-icon-512-661.png', './apple-touch-icon-661.png', './languages.js', './game.js', './game-locales.js', './certificate.js', './certificate-template.jpg', './alpine-landscape.webp', './discount-certificate-art.jpg', './discount-telegram-qr.png', './grand-certificate-art.jpg'].map(path => new URL(path, ROOT).href);
 
 const MAX_AUDIO_PACKS=100;
 let writes=Promise.resolve();
