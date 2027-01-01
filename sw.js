@@ -1,6 +1,6 @@
-const CACHE = 'sunlight-languages-global-v121-vocabulary-packs';
+const CACHE = 'sunlight-languages-global-v120-interface-picker';
 const ROOT = new URL('./', self.location.href).href;
-const ASSETS = ['./', './index.html', './sunlight-Education.mp3', './manifest.webmanifest', './icon-192.png', './icon-512.png', './languages-icon-192-661.png', './languages-icon-512-661.png', './apple-touch-icon-661.png', './vocabulary-manifest.js', './vocabulary-loader.js', './game.js', './game-locales.js', './language-flag-picker.js', './certificate.js', './certificate-template.jpg', './alpine-landscape.webp', './discount-certificate-art.jpg', './discount-telegram-qr.png', './grand-certificate-art.jpg'].map(path => new URL(path, ROOT).href);
+const ASSETS = ['./', './index.html', './sunlight-Education.mp3', './manifest.webmanifest', './icon-192.png', './icon-512.png', './languages-icon-192-661.png', './languages-icon-512-661.png', './apple-touch-icon-661.png', './languages.js', './game.js', './game-locales.js', './language-flag-picker.js', './certificate.js', './certificate-template.jpg', './alpine-landscape.webp', './discount-certificate-art.jpg', './discount-telegram-qr.png', './grand-certificate-art.jpg'].map(path => new URL(path, ROOT).href);
 
 const MAX_AUDIO_PACKS=100;
 let writes=Promise.resolve();
@@ -16,11 +16,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    const old=keys.filter(key => key.startsWith('sunlight-languages-') && key !== CACHE);
-    // The previous app cached every language in one public file. Preserve that existing offline copy.
-    const legacyKey=new URL('./languages.js',ROOT).href;
-    try{const legacyCache=await caches.open('sunlight-vocabulary-legacy');if(!(await legacyCache.match(legacyKey))){for(const key of old){const previous=await caches.open(key),data=await previous.match(legacyKey);if(data){await legacyCache.put(legacyKey,data);break;}}}}catch(error){console.warn('Sunlight legacy vocabulary migration:',error);old.length=0;}
-    await Promise.all(old.map(key => caches.delete(key)));
+    await Promise.all(keys.filter(key => key.startsWith('sunlight-languages-') && key !== CACHE).map(key => caches.delete(key)));
     await self.clients.claim();
   })());
 });
